@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidup Lebih Baik</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FDFAF4;
+    --brown-dark: #2C1F0E;
+    --brown-mid: #6B4226;
+    --brown-light: #A0724A;
+    --sage: #6B7C5C;
+    --sage-light: #B8C9A3;
+    --sage-bg: #EFF3EA;
+    --terracotta: #C4613A;
+    --terra-light: #F0D5C8;
+    --amber: #D4941A;
+    --amber-light: #FAF0D0;
+    --blue: #3A6B8A;
+    --blue-light: #D4E8F0;
+    --border: rgba(107,66,38,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--brown-dark);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  /* NAV */
+  nav {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 20px; font-weight: 600;
+    color: var(--brown-dark);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    font-size: 14px; color: var(--brown-light);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--brown-dark); }
+
+  /* HERO */
+  .hero {
+    max-width: 900px; margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  }
+  .hero-text h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 600; line-height: 1.15;
+    color: var(--brown-dark);
+    margin-bottom: 1.2rem;
+  }
+  .hero-text h1 em { font-style: italic; color: var(--terracotta); }
+  .hero-text p { color: var(--brown-light); font-size: 17px; margin-bottom: 1.8rem; }
+  .hero-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-box {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem; font-weight: 600;
+    color: var(--terracotta);
+  }
+  .stat-box .lbl { font-size: 12px; color: var(--brown-light); margin-top: 2px; }
+  .hero-visual {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+    text-align: center;
+  }
+  .habit-rings { display: flex; justify-content: center; gap: 12px; margin-bottom: 1.2rem; }
+  .ring {
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    border: 3px solid transparent;
+  }
+  .ring.done { border-color: var(--sage); background: var(--sage-bg); }
+  .ring.partial { border-color: var(--amber); background: var(--amber-light); }
+  .ring.todo { border-color: var(--border); background: var(--cream); }
+  .habit-label { font-size: 13px; color: var(--brown-light); }
+  .hero-btn {
+    display: inline-block; margin-top: 1rem;
+    background: var(--terracotta); color: white;
+    text-decoration: none;
+    padding: 0.75rem 1.8rem; border-radius: 50px;
+    font-size: 15px; font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-btn:hover { background: var(--brown-mid); transform: translateY(-1px); }
+
+  /* SECTIONS */
+  .section { max-width: 900px; margin: 0 auto; padding: 3.5rem 2rem; }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 600; color: var(--brown-dark);
+    margin-bottom: 1.5rem;
+  }
+  .divider {
+    border: none; border-top: 1px solid var(--border);
+    max-width: 900px; margin: 0 auto;
+  }
+
+  /* TIPS CARDS */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .tip-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.4rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .tip-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(44,31,14,0.08); }
+  .tip-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 1rem;
+  }
+  .tip-icon.green { background: var(--sage-bg); }
+  .tip-icon.orange { background: var(--terra-light); }
+  .tip-icon.yellow { background: var(--amber-light); }
+  .tip-icon.blue { background: var(--blue-light); }
+  .tip-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 0.4rem; }
+  .tip-card p { font-size: 13px; color: var(--brown-light); line-height: 1.6; }
+  .tip-tag {
+    display: inline-block; margin-top: 0.8rem;
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .tag-green { background: var(--sage-bg); color: var(--sage); }
+  .tag-orange { background: var(--terra-light); color: var(--terracotta); }
+  .tag-yellow { background: var(--amber-light); color: var(--amber); }
+  .tag-blue { background: var(--blue-light); color: var(--blue); }
+
+  /* KALKULATOR AIR */
+  .calc-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+  }
+  .calc-row { display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; }
+  .calc-left { flex: 1; min-width: 220px; }
+  .calc-right { flex: 1; min-width: 220px; }
+  label { font-size: 14px; color: var(--brown-mid); display: block; margin-bottom: 6px; }
+  .range-wrap { margin-bottom: 1.2rem; }
+  input[type=range] {
+    width: 100%; -webkit-appearance: none; appearance: none;
+    height: 4px; border-radius: 4px;
+    background: linear-gradient(to right, var(--terracotta) var(--pct,50%), var(--border) var(--pct,50%));
+    outline: none; cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--terracotta); border: 2px solid white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .range-val {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--brown-dark); display: inline-block; min-width: 60px;
+  }
+  .result-big {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem; font-weight: 600;
+    color: var(--blue); line-height: 1;
+  }
+  .result-sub { font-size: 14px; color: var(--brown-light); margin-top: 6px; }
+  .water-glasses { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+  .glass { font-size: 22px; transition: transform 0.1s; }
+  .glass:hover { transform: scale(1.2); }
+
+  /* POMODORO TIMER */
+  .timer-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem; text-align: center;
+  }
+  .timer-modes { display: flex; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+  .mode-btn {
+    padding: 6px 16px; border-radius: 30px; border: 1px solid var(--border);
+    background: transparent; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; cursor: pointer; color: var(--brown-light);
+    transition: all 0.2s;
+  }
+  .mode-btn.active { background: var(--terracotta); color: white; border-color: var(--terracotta); }
+  .timer-display {
+    font-family: 'Fraunces', serif;
+    font-size: 5rem; font-weight: 600;
+    color: var(--brown-dark); letter-spacing: -2px;
+    margin: 1rem 0;
+  }
+  .timer-track {
+    width: 100%; height: 6px; background: var(--border);
+    border-radius: 3px; overflow: hidden; margin-bottom: 1.5rem;
+  }
+  .timer-fill { height: 100%; background: var(--terracotta); border-radius: 3px; transition: width 1s linear; }
+  .timer-btns { display: flex; gap: 12px; justify-content: center; }
+  .tbtn {
+    padding: 0.65rem 1.8rem; border-radius: 50px; border: 1.5px solid var(--border);
+    font-family: 'DM Sans', sans-serif; font-size: 15px;
+    cursor: pointer; font-weight: 500; transition: all 0.2s;
+  }
+  .tbtn.primary { background: var(--terracotta); color: white; border-color: var(--terracotta); }
+  .tbtn.primary:hover { background: var(--brown-mid); }
+  .tbtn.secondary { background: transparent; color: var(--brown-mid); }
+  .tbtn.secondary:hover { background: var(--terra-light); }
+  .timer-msg { font-size: 13px; color: var(--sage); margin-top: 1rem; min-height: 20px; }
+
+  /* KEBIASAAN TRACKER */
+  .tracker-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+  }
+  .habit-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .habit-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0.85rem 1rem;
+    background: var(--cream); border-radius: 12px;
+    transition: background 0.2s;
+  }
+  .habit-check {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid var(--border); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.2s; font-size: 14px;
+    background: white;
+  }
+  .habit-check.checked { background: var(--sage); border-color: var(--sage); color: white; }
+  .habit-item.done { background: var(--sage-bg); }
+  .habit-text { flex: 1; font-size: 15px; }
+  .habit-item.done .habit-text { color: var(--sage); text-decoration: line-through; }
+  .streak { font-size: 11px; font-weight: 500; color: var(--amber); margin-left: auto; }
+  .progress-bar-wrap { margin-top: 1.5rem; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: var(--brown-light); margin-bottom: 6px;
+  }
+  .prog-bar { width: 100%; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--sage); border-radius: 4px; transition: width 0.5s ease; }
+
+  /* TIPS KEUANGAN */
+  .finance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .finance-card {
+    border-radius: 16px; padding: 1.4rem;
+    border: 1px solid var(--border);
+  }
+  .finance-card.rule { background: var(--terra-light); }
+  .finance-card.tip { background: var(--amber-light); }
+  .finance-card.warn { background: var(--sage-bg); }
+  .finance-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .finance-card p { font-size: 14px; color: var(--brown-mid); line-height: 1.6; }
+
+  /* KUIS */
+  .quiz-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+  }
+  .quiz-q { font-size: 17px; font-weight: 500; margin-bottom: 1.2rem; color: var(--brown-dark); }
+  .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    padding: 0.75rem 1rem; border-radius: 12px;
+    border: 1.5px solid var(--border); background: var(--cream);
+    cursor: pointer; font-size: 15px; text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .quiz-opt:hover { border-color: var(--brown-light); background: var(--warm-white); }
+  .quiz-opt.correct { background: var(--sage-bg); border-color: var(--sage); color: var(--sage); }
+  .quiz-opt.wrong { background: var(--terra-light); border-color: var(--terracotta); color: var(--terracotta); }
+  .quiz-feedback {
+    margin-top: 1rem; font-size: 14px; padding: 0.8rem 1rem;
+    border-radius: 10px; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: var(--sage-bg); color: var(--sage); }
+  .quiz-feedback.no { background: var(--terra-light); color: var(--terracotta); }
+  .quiz-nav { display: flex; gap: 10px; margin-top: 1.2rem; align-items: center; }
+  .quiz-nav button {
+    padding: 0.55rem 1.2rem; border-radius: 30px; border: 1.5px solid var(--border);
+    background: transparent; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; transition: all 0.2s; color: var(--brown-mid);
+  }
+  .quiz-nav button:hover { background: var(--cream); }
+  .quiz-nav button.primary { background: var(--terracotta); color: white; border-color: var(--terracotta); }
+  .quiz-progress { font-size: 13px; color: var(--brown-light); margin-left: auto; }
+
+  /* FOOTER */
+  footer {
+    background: var(--brown-dark); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 2rem;
+    font-size: 14px; margin-top: 4rem;
+  }
+  footer strong { color: white; font-family: 'Fraunces', serif; font-style: italic; }
+
+  @media (max-width: 640px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .calc-row { flex-direction: column; }
+    .nav-links { display: none; }
+    .timer-display { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">🌿 Hidup Lebih Baik</a>
+    <div class="nav-links">
+      <a href="#kesehatan">Kesehatan</a>
+      <a href="#fokus">Fokus</a>
+      <a href="#kebiasaan">Kebiasaan</a>
+      <a href="#keuangan">Keuangan</a>
+      <a href="#kuis">Kuis</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <p class="section-label">Panduan Praktis Sehari-hari</p>
+    <h1>Hidup <em>Lebih Baik</em>,<br>Mulai Dari<br>Hal Kecil</h1>
+    <p>Kesehatan, produktivitas, kebiasaan, dan keuangan — semua dalam satu tempat. Tidak perlu dramatis, cukup konsisten.</p>
+    <div class="hero-stat-grid">
+      <div class="stat-box"><div class="num">21</div><div class="lbl">hari membentuk kebiasaan</div></div>
+      <div class="stat-box"><div class="num">8 gls</div><div class="lbl">air putih per hari</div></div>
+      <div class="stat-box"><div class="num">25 mn</div><div class="lbl">fokus optimal (Pomodoro)</div></div>
+      <div class="stat-box"><div class="num">10%</div><div class="lbl">tabung dulu, sisanya belanja</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <p style="font-size:13px;color:var(--brown-light);margin-bottom:1rem;">Kebiasaan hari ini ✨</p>
+    <div class="habit-rings">
+      <div style="text-align:center">
+        <div class="ring done">💧</div>
+        <div style="font-size:11px;margin-top:4px;color:var(--sage)">Minum air</div>
+      </div>
+      <div style="text-align:center">
+        <div class="ring done">🏃</div>
+        <div style="font-size:11px;margin-top:4px;color:var(--sage)">Olahraga</div>
+      </div>
+      <div style="text-align:center">
+        <div class="ring partial">📖</div>
+        <div style="font-size:11px;margin-top:4px;color:var(--amber)">Baca buku</div>
+      </div>
+      <div style="text-align:center">
+        <div class="ring todo">🥗</div>
+        <div style="font-size:11px;margin-top:4px;color:var(--border)">Sayuran</div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--brown-light);margin-top:0.5rem;">3 dari 4 selesai — bagus! 💪</p>
+    <a href="#kebiasaan" class="hero-btn">Mulai Tracker Saya →</a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- KESEHATAN -->
+<div class="section" id="kesehatan">
+  <p class="section-label">Kesehatan Fisik & Mental</p>
+  <h2 class="section-title">Hal-hal yang benar-benar berpengaruh</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon green">🌅</div>
+      <h3>Tidur jam 10–11 malam</h3>
+      <p>Tidur sebelum tengah malam jauh lebih restoratif. Deep sleep paling banyak terjadi di jam pertama tidur malam.</p>
+      <span class="tip-tag tag-green">Tidur</span>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon orange">🚶</div>
+      <h3>Jalan kaki 8.000 langkah sehari</h3>
+      <p>Riset terbaru: 8.000 langkah sudah cukup untuk menurunkan risiko penyakit jantung dan diabetes tipe 2 secara signifikan.</p>
+      <span class="tip-tag tag-orange">Gerak</span>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon yellow">☀️</div>
+      <h3>Kena sinar matahari pagi</h3>
+      <p>10–20 menit sinar matahari pagi bantu setel ritme sirkadian, produksi vitamin D, dan meningkatkan mood sepanjang hari.</p>
+      <span class="tip-tag tag-yellow">Cahaya</span>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon blue">🧘</div>
+      <h3>Napas dalam 4-7-8</h3>
+      <p>Tarik napas 4 detik, tahan 7, buang 8. Aktivasi saraf parasimpatis — anti stres dalam 2 menit tanpa biaya apapun.</p>
+      <span class="tip-tag tag-blue">Stres</span>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon green">🥦</div>
+      <h3>Makan pelangi setiap hari</h3>
+      <p>Coba makan 3–5 warna sayur/buah berbeda. Warna = antioksidan berbeda. Tidak harus mahal, bayam + wortel + tomat sudah hebat.</p>
+      <span class="tip-tag tag-green">Nutrisi</span>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon orange">📵</div>
+      <h3>Bebas layar 1 jam sebelum tidur</h3>
+      <p>Cahaya biru dari HP menekan melatonin. Ganti dengan buku, ngobrol, atau sekedar diam. Kualitas tidur meningkat drastis.</p>
+      <span class="tip-tag tag-orange">Digital</span>
+    </div>
+  </div>
+</div>
+
+<!-- KALKULATOR AIR -->
+<div class="section">
+  <p class="section-label">Kalkulator Interaktif</p>
+  <h2 class="section-title">Berapa air yang kamu butuhkan?</h2>
+  <div class="calc-card">
+    <div class="calc-row">
+      <div class="calc-left">
+        <div class="range-wrap">
+          <label>Berat badan: <span class="range-val" id="bbVal">65</span> kg</label>
+          <input type="range" min="30" max="120" value="65" id="bb" oninput="calcAir()">
+        </div>
+        <div class="range-wrap">
+          <label>Aktivitas fisik harian:</label>
+          <select id="aktivitas" onchange="calcAir()" style="width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--border);font-family:'DM Sans',sans-serif;font-size:14px;background:var(--cream);color:var(--brown-dark);margin-bottom:1rem;">
+            <option value="1">Hampir tidak gerak (kerja duduk)</option>
+            <option value="1.2" selected>Gerak ringan (jalan-jalan biasa)</option>
+            <option value="1.4">Aktif (olahraga 3–5x seminggu)</option>
+            <option value="1.6">Sangat aktif (atlet / kerja fisik)</option>
+          </select>
+        </div>
+        <div class="range-wrap">
+          <label>Cuaca / suhu lingkungan:</label>
+          <select id="cuaca" onchange="calcAir()" style="width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--border);font-family:'DM Sans',sans-serif;font-size:14px;background:var(--cream);color:var(--brown-dark);">
+            <option value="1">Sejuk / ber-AC</option>
+            <option value="1.1" selected>Normal (tropis)</option>
+            <option value="1.2">Panas terik / banyak keringat</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-right" style="text-align:center;padding-top:0.5rem;">
+        <p style="font-size:13px;color:var(--brown-light);margin-bottom:0.5rem;">Kebutuhanmu per hari</p>
+        <div class="result-big" id="airResult">2.3</div>
+        <div class="result-sub">liter air putih</div>
+        <div class="result-sub" id="gelasResult" style="margin-top:6px;font-weight:500;"></div>
+        <div class="water-glasses" id="glasses" style="justify-content:center;"></div>
+        <p style="font-size:12px;color:var(--brown-light);margin-top:1rem;">🍵 Teh, kopi, dan jus juga menghitung,<br>tapi air putih tetap yang terbaik.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- POMODORO TIMER -->
+<div class="section" id="fokus">
+  <p class="section-label">Produktivitas</p>
+  <h2 class="section-title">Timer Fokus Pomodoro</h2>
+  <p style="color:var(--brown-light);margin-bottom:1.5rem;">Kerja 25 menit penuh, istirahat 5 menit. Setelah 4 sesi, istirahat panjang 15 menit. Otak kita memang bekerja lebih baik dengan ritme seperti ini.</p>
+  <div class="timer-card">
+    <div class="timer-modes">
+      <button class="mode-btn active" onclick="setMode('work', this)">Fokus 🎯</button>
+      <button class="mode-btn" onclick="setMode('short', this)">Istirahat Pendek ☕</button>
+      <button class="mode-btn" onclick="setMode('long', this)">Istirahat Panjang 🛋️</button>
+    </div>
+    <div class="timer-display" id="timerDisplay">25:00</div>
+    <div class="timer-track">
+      <div class="timer-fill" id="timerFill" style="width:100%"></div>
+    </div>
+    <div class="timer-btns">
+      <button class="tbtn primary" id="startBtn" onclick="toggleTimer()">▶ Mulai</button>
+      <button class="tbtn secondary" onclick="resetTimer()">↺ Reset</button>
+    </div>
+    <div class="timer-msg" id="timerMsg">Siap memulai sesi fokus? Jauhkan HP-mu dulu. 📵</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- HABIT TRACKER -->
+<div class="section" id="kebiasaan">
+  <p class="section-label">Kebiasaan Harian</p>
+  <h2 class="section-title">Checklist kebiasaan hari ini</h2>
+  <p style="color:var(--brown-light);margin-bottom:1.5rem;">Klik untuk menandai selesai. Konsistensi kecil setiap hari lebih kuat dari semangat besar yang cuma sesekali.</p>
+  <div class="tracker-card">
+    <ul class="habit-list" id="habitList">
+      <li class="habit-item" data-id="0" onclick="toggleHabit(0)">
+        <div class="habit-check" id="hc0"></div>
+        <span class="habit-text">💧 Minum 8 gelas air putih</span>
+        <span class="streak">🔥 3 hari</span>
+      </li>
+      <li class="habit-item" data-id="1" onclick="toggleHabit(1)">
+        <div class="habit-check" id="hc1"></div>
+        <span class="habit-text">🌅 Kena sinar matahari pagi</span>
+        <span class="streak">🔥 7 hari</span>
+      </li>
+      <li class="habit-item" data-id="2" onclick="toggleHabit(2)">
+        <div class="habit-check" id="hc2"></div>
+        <span class="habit-text">🚶 Jalan kaki minimal 20 menit</span>
+        <span class="streak">🔥 2 hari</span>
+      </li>
+      <li class="habit-item" data-id="3" onclick="toggleHabit(3)">
+        <div class="habit-check" id="hc3"></div>
+        <span class="habit-text">📖 Baca buku 15 menit</span>
+        <span class="streak">🔥 5 hari</span>
+      </li>
+      <li class="habit-item" data-id="4" onclick="toggleHabit(4)">
+        <div class="habit-check" id="hc4"></div>
+        <span class="habit-text">🥦 Makan sayuran hari ini</span>
+        <span class="streak">🔥 1 hari</span>
+      </li>
+      <li class="habit-item" data-id="5" onclick="toggleHabit(5)">
+        <div class="habit-check" id="hc5"></div>
+        <span class="habit-text">📵 Bebas HP 30 menit sebelum tidur</span>
+        <span class="streak">🔥 4 hari</span>
+      </li>
+      <li class="habit-item" data-id="6" onclick="toggleHabit(6)">
+        <div class="habit-check" id="hc6"></div>
+        <span class="habit-text">🧘 Napas dalam / meditasi 5 menit</span>
+        <span class="streak">🔥 0 hari</span>
+      </li>
+    </ul>
+    <div class="progress-bar-wrap">
+      <div class="progress-label">
+        <span id="progText">0 dari 7 selesai</span>
+        <span id="progPct" style="font-weight:500;color:var(--sage)">0%</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      <p id="progMsg" style="font-size:13px;color:var(--brown-light);margin-top:0.6rem;"></p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- KEUANGAN -->
+<div class="section" id="keuangan">
+  <p class="section-label">Literasi Keuangan</p>
+  <h2 class="section-title">Uang bukan soal banyak, tapi soal dikelola</h2>
+  <div class="finance-grid">
+    <div class="finance-card rule">
+      <h3>Aturan 50-30-20</h3>
+      <p>50% untuk kebutuhan pokok (makan, sewa, transportasi), 30% untuk keinginan, 20% untuk tabungan/investasi. Tidak ada yang saklek, tapi ini titik mulai yang bagus.</p>
+    </div>
+    <div class="finance-card tip">
+      <h3>Dana darurat dulu</h3>
+      <p>Sebelum investasi apapun, siapkan 3–6 bulan pengeluaran sebagai dana darurat. Ini pelindung paling penting. Simpan di rekening terpisah yang tidak disentuh.</p>
+    </div>
+    <div class="finance-card warn">
+      <h3>Bayar diri sendiri pertama</h3>
+      <p>Saat gajian, langsung transfer ke tabungan sebelum belanja. Bukan sisa yang ditabung, tapi tabung dulu sisanya yang dibelanjakan. Kebalik, tapi hasilnya beda jauh.</p>
+    </div>
+    <div class="finance-card rule">
+      <h3>Hindari utang konsumtif</h3>
+      <p>Utang untuk sesuatu yang nilainya turun (gadget, baju, liburan pakai cicilan) adalah jebakan. Bedakan utang produktif (modal usaha, pendidikan) vs konsumtif.</p>
+    </div>
+    <div class="finance-card tip">
+      <h3>Investasi sesimpel mungkin</h3>
+      <p>Reksa dana indeks dengan biaya rendah mengalahkan mayoritas investor aktif dalam jangka panjang. Tidak perlu analisis rumit — konsistensi lebih penting dari timing.</p>
+    </div>
+    <div class="finance-card warn">
+      <h3>Catat pengeluaran 30 hari</h3>
+      <p>Banyak orang terkejut kemana uangnya pergi. Cukup catat 30 hari, kamu akan menemukan pola yang selama ini tidak disadari. Gunakan Notes HP saja cukup.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- KUIS -->
+<div class="section" id="kuis">
+  <p class="section-label">Tes Pengetahuanmu</p>
+  <h2 class="section-title">Kuis: Seberapa sehat hidupmu?</h2>
+  <p style="color:var(--brown-light);margin-bottom:1.5rem;">5 pertanyaan singkat. Tidak ada jawaban benar atau salah — semua ada penjelasannya.</p>
+  <div class="quiz-card">
+    <div class="quiz-q" id="quizQ">Memuat soal...</div>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-nav">
+      <button class="primary" id="nextBtn" onclick="nextQ()" style="display:none">Lanjut →</button>
+      <button id="restartBtn" onclick="restartQuiz()" style="display:none">Ulangi</button>
+      <span class="quiz-progress" id="quizProg">1 / 5</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Dibuat dengan 💚 untuk hidup yang lebih bermakna</p>
+  <p style="margin-top:6px;">Informasi di sini bersifat edukatif. Untuk kondisi medis atau keuangan serius, konsultasikan dengan profesional.</p>
+  <p style="margin-top:12px;font-size:16px;"><strong>🌿 Hidup Lebih Baik</strong></p>
+</footer>
+
+<script>
+// === KALKULATOR AIR ===
+function calcAir() {
+  const bb = parseFloat(document.getElementById('bb').value);
+  const aktF = parseFloat(document.getElementById('aktivitas').value);
+  const cuacaF = parseFloat(document.getElementById('cuaca').value);
+  document.getElementById('bbVal').textContent = bb;
+  const pct = ((bb-30)/(120-30))*100;
+  document.getElementById('bb').style.setProperty('--pct', pct+'%');
+  const liter = Math.round(bb * 0.033 * aktF * cuacaF * 10) / 10;
+  const gelas = Math.round(liter / 0.25);
+  document.getElementById('airResult').textContent = liter.toFixed(1);
+  document.getElementById('gelasResult').textContent = `≈ ${gelas} gelas (250 ml)`;
+  const gc = document.getElementById('glasses');
+  gc.innerHTML = '';
+  for (let i = 0; i < gelas; i++) {
+    const g = document.createElement('span');
+    g.className = 'glass'; g.title = `Gelas ke-${i+1}`;
+    g.textContent = i < Math.ceil(gelas*0.6) ? '🥤' : '💧';
+    gc.appendChild(g);
+  }
+}
+calcAir();
+
+// === POMODORO TIMER ===
+let timerInterval = null;
+let running = false;
+let totalSecs = 25*60;
+let remaining = 25*60;
+const modes = { work: 25*60, short: 5*60, long: 15*60 };
+const msgs = {
+  work: ['Siap memulai sesi fokus? Jauhkan HP-mu dulu. 📵', 'Fokus penuh 25 menit. Kamu bisa! 💪', 'Matikan notifikasi, mulai sekarang. 🔕'],
+  short: ['Kamu butuh rehat. Ambil air minum! ☕', 'Regangkan punggung dan leher. 🙆', 'Tutup mata sebentar, tenangkan pikiran. 👁️'],
+  long: ['Istirahat panjang! Makan snack, gerak-gerak. 🍎', 'Keluar sebentar, hirup udara segar. 🌿', 'Kamu sudah kerja keras. Santai dulu! 🛋️']
+};
+let curMode = 'work';
+
+function setMode(mode, btn) {
+  curMode = mode;
+  totalSecs = modes[mode];
+  remaining = totalSecs;
+  clearInterval(timerInterval); running = false;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('startBtn').textContent = '▶ Mulai';
+  updateTimerDisplay();
+  const msgArr = msgs[mode];
+  document.getElementById('timerMsg').textContent = msgArr[Math.floor(Math.random()*msgArr.length)];
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(remaining/60).toString().padStart(2,'0');
+  const s = (remaining%60).toString().padStart(2,'0');
+  document.getElementById('timerDisplay').textContent = m+':'+s;
+  const pct = (remaining/totalSecs)*100;
+  document.getElementById('timerFill').style.width = pct+'%';
+}
+
+function toggleTimer() {
+  if (running) {
+    clearInterval(timerInterval); running = false;
+    document.getElementById('startBtn').textContent = '▶ Lanjut';
+  } else {
+    running = true;
+    document.getElementById('startBtn').textContent = '⏸ Pause';
+    timerInterval = setInterval(() => {
+      remaining--;
+      updateTimerDisplay();
+      if (remaining <= 0) {
+        clearInterval(timerInterval); running = false;
+        document.getElementById('startBtn').textContent = '▶ Mulai';
+        document.getElementById('timerMsg').textContent = curMode === 'work' ? '🎉 Sesi selesai! Saatnya istirahat.' : '✅ Istirahat selesai. Siap kerja lagi?';
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('Timer selesai!', { body: curMode === 'work' ? 'Sesi fokus selesai, istirahat dulu.' : 'Istirahat selesai, ayo kerja lagi!' });
+        }
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval); running = false;
+  remaining = totalSecs;
+  updateTimerDisplay();
+  document.getElementById('startBtn').textContent = '▶ Mulai';
+  const msgArr = msgs[curMode];
+  document.getElementById('timerMsg').textContent = msgArr[0];
+}
+
+// === HABIT TRACKER ===
+const habits = new Array(7).fill(false);
+function toggleHabit(id) {
+  habits[id] = !habits[id];
+  const item = document.querySelector(`[data-id="${id}"]`);
+  const check = document.getElementById(`hc${id}`);
+  if (habits[id]) {
+    item.classList.add('done'); check.classList.add('checked'); check.textContent = '✓';
+  } else {
+    item.classList.remove('done'); check.classList.remove('checked'); check.textContent = '';
+  }
+  updateProgress();
+}
+function updateProgress() {
+  const done = habits.filter(Boolean).length;
+  const pct = Math.round((done/7)*100);
+  document.getElementById('progText').textContent = `${done} dari 7 selesai`;
+  document.getElementById('progPct').textContent = pct+'%';
+  document.getElementById('progFill').style.width = pct+'%';
+  const msgs = ['Ayo mulai hari ini! Satu per satu. 🌱','Sudah mulai! Teruskan. 💪','Setengah jalan. Kamu bisa! 🙌','Hampir selesai, luar biasa! 🔥','Sempurna! Hari yang luar biasa! 🌟'];
+  const idx = done === 0 ? 0 : done <= 2 ? 1 : done <= 4 ? 2 : done <= 6 ? 3 : 4;
+  document.getElementById('progMsg').textContent = msgs[idx];
+}
+updateProgress();
+
+// === KUIS ===
+const questions = [
+  { q: 'Berapa lama waktu yang dibutuhkan untuk membentuk kebiasaan baru?', opts: ['7 hari', '21–66 hari', 'Tepat 21 hari', '3 bulan'], correct: 1, explain: 'Penelitian menunjukkan rentang 21–66 hari tergantung kompleksitas kebiasaan dan konsistensinya. Tidak ada angka pasti yang berlaku untuk semua orang.' },
+  { q: 'Mana yang PALING efektif untuk menurunkan stres dengan cepat?', opts: ['Scroll media sosial', 'Makan makanan manis', 'Napas dalam dan lambat', 'Tidur siang panjang'], correct: 2, explain: 'Napas dalam mengaktifkan sistem saraf parasimpatis yang memperlambat detak jantung dan menurunkan kortisol dalam hitungan menit.' },
+  { q: 'Apa yang terjadi jika kamu kurang minum air?', opts: ['Tidak ada efek signifikan', 'Konsentrasi menurun duluan sebelum rasa haus muncul', 'Langsung lemas dan pingsan', 'Hanya berpengaruh pada kulit'], correct: 1, explain: 'Dehidrasi ringan (2% dari berat badan) sudah cukup menurunkan konsentrasi, memori jangka pendek, dan mood — bahkan sebelum kamu merasa haus.' },
+  { q: 'Saat gajian, kapan sebaiknya kamu menabung?', opts: ['Setelah semua kebutuhan terpenuhi', 'Sisa uang di akhir bulan', 'Langsung di awal sebelum belanja apapun', 'Kapanpun ada kesempatan'], correct: 2, explain: '"Pay yourself first" — tabung dulu di awal, bukan menunggu sisa. Ini strategi paling efektif untuk memastikan tabungan benar-benar terbentuk.' },
+  { q: 'Berapa langkah jalan kaki yang cukup untuk manfaat kesehatan signifikan?', opts: ['3.000 langkah', '10.000 langkah wajib', '8.000 langkah sudah cukup', 'Minimal 15.000 langkah'], correct: 2, explain: 'Penelitian terbaru menunjukkan 8.000 langkah per hari sudah memberikan manfaat signifikan untuk jantung dan metabolisme. 10.000 lebih baik, tapi bukan satu-satunya patokan.' }
+];
+let curQ = 0; let answered = false; let score = 0;
+
+function loadQ() {
+  const q = questions[curQ];
+  document.getElementById('quizQ').textContent = `${curQ+1}. ${q.q}`;
+  document.getElementById('quizProg').textContent = `${curQ+1} / ${questions.length}`;
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('restartBtn').style.display = 'none';
+  answered = false;
+  const optsEl = document.getElementById('quizOpts');
+  optsEl.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt'; btn.textContent = opt;
+    btn.onclick = () => answer(i);
+    optsEl.appendChild(btn);
+  });
+}
+
+function answer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[curQ];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((btn, i) => {
+    if (i === q.correct) btn.classList.add('correct');
+    else if (i === idx && i !== q.correct) btn.classList.add('wrong');
+    btn.onclick = null;
+  });
+  const fb = document.getElementById('quizFeedback');
+  if (idx === q.correct) {
+    score++; fb.textContent = '✅ Benar! ' + q.explain; fb.className = 'quiz-feedback show ok';
+  } else {
+    fb.textContent = '❌ Kurang tepat. ' + q.explain; fb.className = 'quiz-feedback show no';
+  }
+  if (curQ < questions.length - 1) {
+    document.getElementById('nextBtn').style.display = 'inline-block';
+  } else {
+    document.getElementById('nextBtn').style.display = 'none';
+    setTimeout(showResult, 800);
+  }
+}
+
+function showResult() {
+  const pct = Math.round((score/questions.length)*100);
+  const msgs = ['Jangan menyerah — baca ulang materi di atas! 📖', 'Lumayan! Masih ada ruang buat belajar lebih. 💡', 'Bagus! Kamu cukup paham tentang hidup sehat. 👍', 'Keren! Pengetahuanmu tentang hidup sehat sudah baik. 🌟', 'Luar biasa! Kamu sudah menerapkan ini semua kan? 🏆'];
+  const idx = score === 0 ? 0 : score <= 1 ? 1 : score <= 3 ? 2 : score === 4 ? 3 : 4;
+  document.getElementById('quizQ').innerHTML = `<span style="font-family:'Fraunces',serif;font-size:2rem;color:var(--terracotta)">${score}/${questions.length} benar (${pct}%)</span><br><span style="font-size:15px;color:var(--brown-light)">${msgs[idx]}</span>`;
+  document.getElementById('quizOpts').innerHTML = '';
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('restartBtn').style.display = 'inline-block';
+  document.getElementById('quizProg').textContent = 'Selesai!';
+}
+
+function nextQ() { curQ++; loadQ(); }
+function restartQuiz() { curQ = 0; score = 0; loadQ(); }
+loadQ();
+</script>
+</body>
+</html>
